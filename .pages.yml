@@ -1,0 +1,91 @@
+# Admin panel for the photography website (Pages CMS — free: https://app.pagescms.org)
+# پنل مدیریت سایت عکاسی
+
+media:
+  input: images/uploads
+  output: images/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: galleries
+    label: "Galleries / گالری‌ها"
+    type: file
+    path: content/galleries.json
+    format: json
+    fields:
+      - name: categories
+        label: "Categories / بخش‌ها"
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "Link name (English, no spaces) e.g. wedding", type: string, required: true }
+          - { name: title_en, label: "Title (English)", type: string, required: true }
+          - { name: title_fa, label: "عنوان (فارسی)", type: string, required: true }
+          - { name: description_en, label: "Description (English)", type: text }
+          - { name: description_fa, label: "توضیح (فارسی)", type: text }
+          - { name: cover, label: "Cover photo / عکس کاور", type: image }
+          - { name: photos, label: "Photos / عکس‌ها", type: image, list: true }
+
+  - name: site
+    label: "Site settings / تنظیمات سایت"
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - { name: name_en, label: "Name (English)", type: string }
+      - { name: name_fa, label: "نام (فارسی)", type: string }
+      - { name: role_en, label: "Title (English)", type: string }
+      - { name: role_fa, label: "عنوان شغلی (فارسی)", type: string }
+      - { name: location_en, label: "Location (English)", type: string }
+      - { name: location_fa, label: "محل (فارسی)", type: string }
+      - { name: email, label: "Email / ایمیل", type: string }
+      - { name: phone, label: "Phone / تلفن", type: string }
+      - { name: whatsapp, label: "WhatsApp number with country code, e.g. 989121234567 / شماره واتساپ با کد کشور", type: string }
+      - { name: instagram, label: "Instagram link / لینک اینستاگرام", type: string }
+      - { name: telegram, label: "Telegram link / لینک تلگرام", type: string }
+      - { name: form_key, label: "Web3Forms access key (booking form → your email) / کلید فرم رزرو", type: string }
+      - { name: intro_en, label: "Statement (English)", type: text }
+      - { name: intro_fa, label: "جمله‌ی معرفی (فارسی)", type: text }
+      - { name: about_en, label: "About (English)", type: text }
+      - { name: about_fa, label: "درباره من (فارسی)", type: text }
+      - { name: about_image, label: "About photo / عکس درباره من", type: image }
+      - { name: hero_photos, label: "3D ring photos (6–12) / عکس‌های حلقه‌ی سه‌بعدی", type: image, list: true }
+      - name: featured
+        label: "Selected work / آثار منتخب"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Photo / عکس", type: image }
+          - { name: title_en, label: "Title (English)", type: string }
+          - { name: title_fa, label: "عنوان (فارسی)", type: string }
+          - { name: place_en, label: "Category or place (English)", type: string }
+          - { name: place_fa, label: "دسته یا مکان (فارسی)", type: string }
+      - name: packages
+        label: "Packages / پکیج‌ها (leave empty to hide)"
+        type: object
+        list: true
+        fields:
+          - { name: name_en, label: "Name (English)", type: string }
+          - { name: name_fa, label: "نام (فارسی)", type: string }
+          - { name: price_en, label: "Price (English)", type: string }
+          - { name: price_fa, label: "قیمت (فارسی)", type: string }
+          - { name: features_en, label: "Features, one per line (English)", type: text }
+          - { name: features_fa, label: "امکانات، هر خط یکی (فارسی)", type: text }
+          - { name: highlight, label: "Highlight / برجسته", type: boolean }
+      - name: testimonials
+        label: "Client reviews / نظر مشتری‌ها (leave empty to hide)"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Client name / نام مشتری", type: string }
+          - { name: text_en, label: "Review (English)", type: text }
+          - { name: text_fa, label: "متن نظر (فارسی)", type: text }
+      - name: faq
+        label: "FAQ / سؤالات متداول (leave empty to hide)"
+        type: object
+        list: true
+        fields:
+          - { name: q_en, label: "Question (English)", type: string }
+          - { name: q_fa, label: "سؤال (فارسی)", type: string }
+          - { name: a_en, label: "Answer (English)", type: text }
+          - { name: a_fa, label: "جواب (فارسی)", type: text }

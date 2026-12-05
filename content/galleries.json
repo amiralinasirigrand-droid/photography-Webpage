@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "slug": "wedding",
+      "title_en": "Weddings",
+      "title_fa": "عروسی",
+      "description_en": "The whole day, from getting ready to the last dance.",
+      "description_fa": "تمام روز؛ از آماده شدن تا آخرین رقص.",
+      "cover": "images/w1-rings.jpg",
+      "photos": ["images/w1-rings.jpg", "images/w2-petals.jpg", "images/w3-rings-night.jpg", "images/w4-petals-warm.jpg", "images/04-city-bokeh.jpg", "images/06-rim-portrait.jpg", "images/12-night-market.jpg"]
+    },
+    {
+      "slug": "engagement",
+      "title_en": "Engagement & Aghd",
+      "title_fa": "عقد و نامزدی",
+      "description_en": "Intimate ceremonies and couple sessions.",
+      "description_fa": "مراسم‌های صمیمی و عکاسی دونفره.",
+      "cover": "images/w2-petals.jpg",
+      "photos": ["images/w2-petals.jpg", "images/03-still-sea.jpg", "images/11-blue-hour.jpg", "images/w4-petals-warm.jpg", "images/01-dusk-ridges.jpg"]
+    },
+    {
+      "slug": "kids-birthday",
+      "title_en": "Kids' Birthdays",
+      "title_fa": "تولد کودک",
+      "description_en": "Candles, balloons and real joy.",
+      "description_fa": "شمع، بادکنک و شادی واقعی.",
+      "cover": "images/k1-balloons.jpg",
+      "photos": ["images/k1-balloons.jpg", "images/k2-candles.jpg", "images/k3-balloons-pastel.jpg", "images/k4-candles-wide.jpg"]
+    },
+    {
+      "slug": "family",
+      "title_en": "Family & Newborn",
+      "title_fa": "خانواده و نوزاد",
+      "description_en": "Quiet, everyday moments with the people who matter.",
+      "description_fa": "لحظه‌های آرام و روزمره با عزیزترین‌ها.",
+      "cover": "images/16-alpine-mist.jpg",
+      "photos": ["images/16-alpine-mist.jpg", "images/05-fog-forest.jpg", "images/13-golden-dunes.jpg", "images/09-moon-lake.jpg"]
+    },
+    {
+      "slug": "portrait",
+      "title_en": "Portraits",
+      "title_fa": "پرتره",
+      "description_en": "Studio and natural-light portraits.",
+      "description_fa": "پرتره در آتلیه و با نور طبیعی.",
+      "cover": "images/14-profile.jpg",
+      "photos": ["images/14-profile.jpg", "images/06-rim-portrait.jpg", "images/about-portrait.jpg", "images/07-concrete-shadow.jpg"]
+    },
+    {
+      "slug": "events",
+      "title_en": "Events & Ceremonies",
+      "title_fa": "مراسم و رویدادها",
+      "description_en": "Celebrations, gatherings and corporate events.",
+      "description_fa": "جشن‌ها، دورهمی‌ها و رویدادهای سازمانی.",
+      "cover": "images/12-night-market.jpg",
+      "photos": ["images/12-night-market.jpg", "images/04-city-bokeh.jpg", "images/15-white-stairs.jpg", "images/08-aurora.jpg", "images/02-dune-light.jpg"]
+    }
+  ]
+}

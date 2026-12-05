@@ -1,0 +1,64 @@
+{
+  "name_en": "Hasti Nasiri",
+  "name_fa": "هستی نصیری",
+  "role_en": "Photographer",
+  "role_fa": "عکاس",
+  "location_en": "Iran — Worldwide",
+  "location_fa": "ایران — همه‌جا",
+  "email": "hello@example.com",
+  "phone": "",
+  "whatsapp": "",
+  "instagram": "https://instagram.com/",
+  "telegram": "",
+  "form_key": "",
+  "intro_en": "I photograph the moments people will want to live again — the nervous laugh before the vows, a child's first candle, the quiet light at the end of a long day.",
+  "intro_fa": "من لحظه‌هایی را ثبت می‌کنم که آدم‌ها دوست دارند دوباره زندگی‌شان کنند؛ خنده‌ی پر از استرس پیش از بله گفتن، اولین شمع تولد یک کودک، و نور آرام پایان یک روز طولانی.",
+  "about_en": "Hasti is a photographer working across weddings, family celebrations, portraits and events. Her style is natural, warm and honest: real emotion, soft light, and no stiff poses.\n\nShe works with couples, families and brands who want photographs that still feel alive years from now.",
+  "about_fa": "هستی عکاس مراسم عروسی، جشن‌های خانوادگی، پرتره و رویدادهاست. سبک کارش طبیعی، گرم و صادقانه است: احساس واقعی، نور نرم و بدون ژست‌های خشک و ساختگی.\n\nاو با زوج‌ها، خانواده‌ها و برندهایی کار می‌کند که می‌خواهند عکس‌هایشان سال‌ها بعد هم زنده و پر از حس باشد.",
+  "about_image": "images/about-portrait.jpg",
+  "hero_photos": [
+    "images/w1-rings.jpg",
+    "images/06-rim-portrait.jpg",
+    "images/k1-balloons.jpg",
+    "images/03-still-sea.jpg",
+    "images/w2-petals.jpg",
+    "images/k2-candles.jpg",
+    "images/09-moon-lake.jpg",
+    "images/14-profile.jpg",
+    "images/w4-petals-warm.jpg",
+    "images/01-dusk-ridges.jpg"
+  ],
+  "featured": [
+    { "image": "images/w1-rings.jpg", "title_en": "Two Rings", "title_fa": "دو حلقه", "place_en": "Wedding", "place_fa": "عروسی" },
+    { "image": "images/06-rim-portrait.jpg", "title_en": "Amber", "title_fa": "کهربا", "place_en": "Portrait", "place_fa": "پرتره" },
+    { "image": "images/k4-candles-wide.jpg", "title_en": "Five Candles", "title_fa": "پنج شمع", "place_en": "Birthday", "place_fa": "تولد" },
+    { "image": "images/w3-rings-night.jpg", "title_en": "After Midnight", "title_fa": "بعد از نیمه‌شب", "place_en": "Wedding", "place_fa": "عروسی" },
+    { "image": "images/03-still-sea.jpg", "title_en": "Still Sea", "title_fa": "دریای آرام", "place_en": "Engagement", "place_fa": "نامزدی" },
+    { "image": "images/14-profile.jpg", "title_en": "Blue Profile", "title_fa": "نیم‌رخ آبی", "place_en": "Portrait", "place_fa": "پرتره" }
+  ],
+  "packages": [
+    {
+      "name_en": "Essential", "name_fa": "پایه",
+      "price_en": "On request", "price_fa": "تماس بگیرید",
+      "features_en": "Up to 4 hours of coverage\nOnline gallery\nProfessionally edited photos",
+      "features_fa": "پوشش تا ۴ ساعت\nگالری آنلاین\nعکس‌های ادیت‌شده‌ی حرفه‌ای",
+      "highlight": false
+    },
+    {
+      "name_en": "Signature", "name_fa": "ویژه",
+      "price_en": "On request", "price_fa": "تماس بگیرید",
+      "features_en": "Full-day coverage\nPre-event session\nOnline gallery\nPrinted album",
+      "features_fa": "پوشش کامل روز\nجلسه‌ی عکاسی پیش از مراسم\nگالری آنلاین\nآلبوم چاپی",
+      "highlight": true
+    },
+    {
+      "name_en": "Portrait session", "name_fa": "جلسه‌ی پرتره",
+      "price_en": "On request", "price_fa": "تماس بگیرید",
+      "features_en": "1–2 hours in studio or outdoors\nSelected retouched images",
+      "features_fa": "۱ تا ۲ ساعت در آتلیه یا فضای باز\nعکس‌های منتخب روتوش‌شده",
+      "highlight": false
+    }
+  ],
+  "testimonials": [],
+  "faq": []
+}
