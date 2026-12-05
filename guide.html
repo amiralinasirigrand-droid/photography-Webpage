@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>راهنمای سایت هستی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, patient, step-by-step — a friend walking her through it
+   IDEA: a photographer's shot list / contact sheet: numbered frames you tick off
+   PICTURE: progress strip of six "frames" at the top that fill as steps are done
+   COLOUR and TYPE: darkroom black + safelight amber accent, cream paper in light mode; Vazirmatn
+   LAYOUT: one calm column, sticky section links, each step a card with a tick */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f1e8,#0e0d0b);--card:light-dark(#fffaf2,#17150f);--ink:light-dark(#1d1a15,#efe8dc);
+  --muted:light-dark(#6d6457,#a39a8c);--line:light-dark(#e3d9c8,#2c2820);--acc:light-dark(#b0621c,#e3a35c);--ok:light-dark(#2f7a4b,#6fcf97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{padding:clamp(36px,7vw,80px) 0 24px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);margin:0 0 28px;max-width:60ch}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.strip span{aspect-ratio:3/2;border:1px solid var(--line);border-radius:6px;background:var(--card);position:relative;overflow:hidden;transition:background .5s}
+.strip span::after{content:attr(data-n);position:absolute;inset:auto 8px 4px auto;font-size:13px;color:var(--muted)}
+.strip span.done{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,#000))}
+.strip span.done::after{color:#fff}
+.prog{font-size:14px;color:var(--muted)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0;border-block:1px solid var(--line);margin:28px 0 0;background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+section{padding:40px 0 8px}
+h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 6px;line-height:1.3}
+.sub{color:var(--muted);margin:0 0 20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px}
+.step h3{margin:0 0 8px;font-size:19px;display:flex;gap:12px;align-items:flex-start}
+.step h3 b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px}
+.step ol,.step ul{margin:6px 0 0;padding-inline-start:22px}
+.step li{margin:4px 0}
+.tick{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted);cursor:pointer;min-height:44px}
+.tick input{width:22px;height:22px;accent-color:var(--ok)}
+.step.is-done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.step.is-done .tick{color:var(--ok)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:color-mix(in srgb,var(--acc) 12%,transparent);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:3px solid var(--acc);padding:10px 14px;margin:12px 0 0;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:0 8px 8px 0;font-size:15.5px}
+.warn{border-color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mini h4{margin:0 0 6px;font-size:17px}
+.mini p{margin:0;font-size:15.5px;color:var(--muted)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+.reset{font:inherit;font-size:14px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--muted)}}
+@media(prefers-reduced-motion:reduce){.strip span{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>راهنمای کامل سایت عکاسی هستی</h1>
+  <p class="lead">از روشن کردن سایت تا اولین مشتری، در شش مرحله. هر مرحله را که انجام دادید تیک بزنید؛ پیشرفت روی همین دستگاه ذخیره می‌شود. مراحل ۱ تا ۳ را یک بار انجام می‌دهید (حدود ۴۵ دقیقه)، بقیه کار روزمره است.</p>
+  <div class="strip" aria-hidden="true"></div>
+  <p class="prog" id="prog"></p>
+  <nav class="scroll" aria-label="بخش‌ها">
+    <a href="#s1">۱. انتشار</a><a href="#s2">۲. پنل</a><a href="#s3">۳. محتوا</a><a href="#s4">۴. فرم رزرو</a><a href="#s5">۵. کار روزمره</a><a href="#s6">۶. جذب مشتری</a><a href="#help">مشکلات رایج</a>
+  </nav>
+</header>
+
+<main>
+<section id="s1">
+  <h2>۱. روشن کردن سایت روی اینترنت</h2>
+  <p class="sub">سایت الان در گیت‌هاب است ولی هنوز آدرس اینترنتی ندارد. Netlify رایگان آن را منتشر می‌کند و بعد از این، هر تغییری در پنل خودکار روی سایت می‌نشیند.</p>
+
+  <div class="step" data-step="1">
+    <h3><b>۱</b> ساخت حساب Netlify و وصل کردن مخزن</h3>
+    <ol>
+      <li>به <code>app.netlify.com</code> بروید و گزینه‌ی ورود با <b>GitHub</b> را بزنید (با همان حسابی که مخزن <code>photography-Webpage</code> در آن است).</li>
+      <li>دکمه‌ی <b>Add new project</b> (یا Add new site) و بعد <b>Import an existing project</b> را بزنید و GitHub را انتخاب کنید.</li>
+      <li>اگر خواست، به Netlify اجازه‌ی دسترسی به مخزن <code>photography-Webpage</code> را بدهید و آن را انتخاب کنید.</li>
+      <li>در صفحه‌ی تنظیمات: Branch همان شاخه‌ای است که خودش پیشنهاد می‌دهد. <b>Build command</b> را خالی بگذارید. <b>Publish directory</b> را خالی بگذارید (یا یک نقطه <code>.</code>).</li>
+      <li><b>Deploy</b> را بزنید. یکی دو دقیقه بعد یک آدرس مثل <code>random-name-123.netlify.app</code> می‌گیرید.</li>
+      <li>از <b>Site configuration ← Change site name</b> اسمش را عوض کنید، مثلاً <code>hastinasiri.netlify.app</code>.</li>
+    </ol>
+    <p class="note">جای دکمه‌ها در Netlify گاهی عوض می‌شود. اگر چیزی با اسم دیگری دیدید، دنبال «Import from Git» بگردید.</p>
+    <label class="tick"><input type="checkbox"> سایت روی آدرس netlify.app باز شد</label>
+  </div>
+
+  <div class="step" data-step="2">
+    <h3><b>۲</b> (اختیاری) دامنه‌ی اختصاصی</h3>
+    <p>آدرس <code>netlify.app</code> رایگان و همیشگی است. اگر آدرسی مثل <code>hastinasiri.com</code> می‌خواهید، دامنه را از یک ثبت‌کننده بخرید (هزینه‌ی سالانه دارد) و در Netlify از <b>Domain management ← Add a domain</b> وصلش کنید. خود Netlify قدم‌به‌قدم می‌گوید چه چیزی را کجا وارد کنید و گواهی امنیتی (https) را رایگان می‌سازد.</p>
+    <label class="tick"><input type="checkbox"> دامنه وصل شد (یا فعلاً لازم نیست)</label>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>۲. وارد شدن به پنل مدیریت</h2>
+  <p class="sub">پنل با سرویس رایگان Pages CMS کار می‌کند و روی گوشی هم باز می‌شود. هر چیزی آنجا ذخیره شود، حدود یک دقیقه بعد روی سایت دیده می‌شود.</p>
+
+  <div class="step" data-step="3">
+    <h3><b>۳</b> دسترسی هستی به مخزن</h3>
+    <p>دو راه دارد:</p>
+    <ul>
+      <li><b>راه پیشنهادی:</b> هستی یک حساب گیت‌هاب رایگان بسازد. شما در گیت‌هاب، در صفحه‌ی مخزن، از <b>Settings ← Collaborators ← Add people</b> نام کاربری او را اضافه کنید. او ایمیل دعوت را قبول کند.</li>
+      <li><b>راه ساده‌تر:</b> با همان حساب گیت‌هاب شما وارد پنل شود.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> هستی به مخزن دسترسی دارد</label>
+  </div>
+
+  <div class="step" data-step="4">
+    <h3><b>۴</b> اولین ورود به پنل</h3>
+    <ol>
+      <li>به <code>app.pagescms.org</code> بروید و <b>Sign in with GitHub</b> را بزنید.</li>
+      <li>اگر خواست، برنامه‌ی Pages CMS را روی مخزن <code>photography-Webpage</code> نصب کنید و اجازه بدهید.</li>
+      <li>مخزن را انتخاب کنید. در منوی کنار دو بخش می‌بینید: <b>Galleries / گالری‌ها</b> و <b>Site settings / تنظیمات سایت</b>.</li>
+    </ol>
+    <p class="note warn">پنل را قبل از تحویل امتحان نکرده‌ایم، چون دسترسی‌اش در محیط ساخت سایت نبود. اگر بخشی خالی یا عجیب نشان داده شد، از صفحه اسکرین‌شات بگیرید تا تنظیمش درست شود. چیزی خراب نمی‌شود.</p>
+    <label class="tick"><input type="checkbox"> پنل باز شد و دو بخش را دیدم</label>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>۳. گذاشتن محتوای واقعی</h2>
+  <p class="sub">الان سایت با عکس‌ها و اطلاعات نمونه پر شده. این‌ها را یک بار عوض کنید، به این ترتیب.</p>
+
+  <div class="step" data-step="5">
+    <h3><b>۵</b> اطلاعات تماس (اول از همه)</h3>
+    <p>در <b>Site settings</b>:</p>
+    <table class="stack">
+      <thead><tr><th>فیلد</th><th>چه بنویسید</th></tr></thead>
+      <tbody>
+        <tr><td>email</td><td>ایمیل واقعی هستی (جای <code>hello@example.com</code>)</td></tr>
+        <tr><td>whatsapp</td><td>شماره با کد کشور و بدون صفر و فاصله، مثلاً <code>989121234567</code>. با پر شدنش دکمه‌ی سبز واتساپ ظاهر می‌شود.</td></tr>
+        <tr><td>phone</td><td>شماره‌ای که روی سایت نشان داده شود (اختیاری)</td></tr>
+        <tr><td>instagram</td><td>لینک کامل پیج، مثلاً <code>https://instagram.com/hasti.photo</code></td></tr>
+        <tr><td>telegram</td><td>اختیاری؛ خالی بماند پنهان می‌شود</td></tr>
+        <tr><td>location</td><td>شهر، به فارسی و انگلیسی</td></tr>
+      </tbody>
+    </table>
+    <p>در آخر دکمه‌ی <b>Save</b> را بزنید.</p>
+    <label class="tick"><input type="checkbox"> اطلاعات تماس واقعی شد</label>
+  </div>
+
+  <div class="step" data-step="6">
+    <h3><b>۶</b> آماده کردن عکس‌ها</h3>
+    <ul>
+      <li>از هر مراسم ۸ تا ۲۰ عکس از بهترین‌ها انتخاب کنید. کیفیت مهم‌تر از تعداد است.</li>
+      <li>اندازه: ضلع بلند حدود ۲۰۰۰ پیکسل، حجم هر عکس زیر ۵۰۰ کیلوبایت، فرمت JPG. با سایت رایگان <code>squoosh.app</code> یا خروجی لایت‌روم (کیفیت ۷۵ تا ۸۰).</li>
+      <li>اگر نگران کپی شدن هستید، واترمارک کوچک بزنید. سایت راست‌کلیک را می‌بندد ولی جلوی اسکرین‌شات را نمی‌گیرد.</li>
+      <li><b>رضایت:</b> برای عکس‌های عروسی و به‌خصوص کودکان، از خانواده‌ها اجازه‌ی انتشار بگیرید.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> عکس‌ها انتخاب و کم‌حجم شدند</label>
+  </div>
+
+  <div class="step" data-step="7">
+    <h3><b>۷</b> پر کردن گالری‌ها</h3>
+    <ol>
+      <li>در <b>Galleries</b> روی هر بخش (مثلاً «عروسی») بزنید.</li>
+      <li><b>Cover photo</b>: یک عکس شاخص برای کاور بخش آپلود کنید.</li>
+      <li><b>Photos</b>: عکس‌های نمونه را حذف و عکس‌های واقعی را اضافه کنید. ترتیب عکس‌ها همان ترتیب نمایش است؛ قوی‌ترین را اول بگذارید.</li>
+      <li>عنوان و توضیح را به دو زبان بنویسید.</li>
+      <li><b>بخش جدید</b> (مثلاً «فارغ‌التحصیلی»): دکمه‌ی افزودن آیتم جدید را بزنید. در <b>slug</b> یک اسم کوتاه انگلیسی بدون فاصله بنویسید، مثل <code>graduation</code>؛ لینک مستقیم آن بخش این می‌شود: <code>سایت/#graduation</code>.</li>
+      <li>بخشی که کار ندارید را حذف کنید.</li>
+    </ol>
+    <label class="tick"><input type="checkbox"> همه‌ی گالری‌ها عکس واقعی دارند</label>
+  </div>
+
+  <div class="step" data-step="8">
+    <h3><b>۸</b> صفحه‌ی اول، آثار منتخب و درباره من</h3>
+    <ul>
+      <li><b>hero_photos</b>: ۸ تا ۱۲ عکس برای حلقه‌ی سه‌بعدی اول سایت. عکس‌های عمودی و پرکنتراست بهتر دیده می‌شوند.</li>
+      <li><b>featured</b>: ۶ تا ۸ تا از بهترین عکس‌های کل کارنامه، با عنوان کوتاه.</li>
+      <li><b>about_image</b>: یک عکس از خود هستی. مشتری‌ها دوست دارند عکاس را ببینند.</li>
+      <li><b>intro</b> و <b>about</b>: متن معرفی را به لحن خود هستی بنویسید. پاراگراف‌ها را با یک خط خالی جدا کنید.</li>
+      <li><b>packages</b>: پکیج‌ها و قیمت‌ها. اگر نمی‌خواهید قیمت اعلام کنید، بنویسید «تماس بگیرید». اگر همه را حذف کنید، این بخش از سایت پنهان می‌شود.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> هیچ متن یا عکس نمونه‌ای باقی نمانده</label>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>۴. فعال کردن فرم رزرو</h2>
+  <p class="sub">فرم پایین سایت (نام، شماره، نوع مراسم، تاریخ) بعد از این مرحله مستقیم به ایمیل هستی می‌رسد.</p>
+  <div class="step" data-step="9">
+    <h3><b>۹</b> گرفتن کلید رایگان Web3Forms</h3>
+    <ol>
+      <li>به <code>web3forms.com</code> بروید، ایمیل هستی را وارد کنید و «Create Access Key» را بزنید.</li>
+      <li>کلید (یک رشته‌ی طولانی حروف و عدد) به ایمیل می‌آید.</li>
+      <li>در پنل، <b>Site settings ← form_key</b>، کلید را بچسبانید و Save کنید.</li>
+      <li>از روی سایت یک درخواست آزمایشی بفرستید و ببینید به ایمیل رسید. پوشه‌ی اسپم را هم نگاه کنید.</li>
+    </ol>
+    <p class="note">تا وقتی کلید وارد نشده، فرم پیام را در واتساپ باز می‌کند (اگر شماره‌ی واتساپ پر باشد). پس بدون این مرحله هم مشتری‌ها می‌توانند پیام بدهند.</p>
+    <label class="tick"><input type="checkbox"> درخواست آزمایشی به ایمیل رسید</label>
+  </div>
+</section>
+
+<section id="s5">
+  <h2>۵. کار روزمره با سایت</h2>
+  <p class="sub">بعد از راه‌اندازی، کارهای معمول همه از پنل و با گوشی انجام می‌شود.</p>
+  <table class="stack">
+    <thead><tr><th>می‌خواهم…</th><th>کجا</th></tr></thead>
+    <tbody>
+      <tr><td>عکس‌های یک مراسم تازه را اضافه کنم</td><td>Galleries ← آن بخش ← Photos ← افزودن ← Save</td></tr>
+      <tr><td>بخش (دسته) جدید بسازم</td><td>Galleries ← افزودن آیتم ← slug انگلیسی + عنوان دو زبان</td></tr>
+      <tr><td>شماره یا ایمیل را عوض کنم</td><td>Site settings ← phone / whatsapp / email</td></tr>
+      <tr><td>قیمت پکیج‌ها را به‌روز کنم</td><td>Site settings ← packages</td></tr>
+      <tr><td>نظر یک مشتری را بگذارم</td><td>Site settings ← testimonials (فقط نظرهای واقعی با اجازه‌ی مشتری)</td></tr>
+      <tr><td>سؤال متداول اضافه کنم</td><td>Site settings ← faq</td></tr>
+      <tr><td>درخواست‌های رزرو را ببینم</td><td>صندوق ایمیل هستی (یا واتساپ)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">بعد از Save حدود یک دقیقه صبر کنید و صفحه را تازه کنید. اگر تغییر را ندیدید، یک بار با پنجره‌ی ناشناس (Incognito) باز کنید.</p>
+  <div class="step" data-step="10">
+    <h3><b>۱۰</b> تمرین: یک عکس اضافه و حذف کنید</h3>
+    <p>یک عکس به یکی از گالری‌ها اضافه کنید، روی سایت ببینیدش، بعد حذفش کنید. با این تمرین مطمئن می‌شوید همه‌چیز درست وصل است.</p>
+    <label class="tick"><input type="checkbox"> اضافه و حذف عکس را امتحان کردم</label>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>۶. جذب مشتری با سایت</h2>
+  <p class="sub">سایت به‌تنهایی مشتری نمی‌آورد؛ باید آدرسش جلوی چشم مشتری‌ها باشد. این کارها رایگان‌اند و بیشترین اثر را دارند.</p>
+
+  <div class="step" data-step="11">
+    <h3><b>۱۱</b> اینستاگرام: مهم‌ترین در</h3>
+    <ul>
+      <li>آدرس سایت را در <b>بیو</b> بگذارید.</li>
+      <li>برای هر هایلایت (عروسی، تولد کودک…) لینک مستقیم همان بخش را در استوری‌ها بگذارید، مثلاً <code>سایت/#wedding</code> یا <code>سایت/#kids-birthday</code>. مشتری مستقیم همان گالری را می‌بیند.</li>
+      <li>زیر پست‌ها بنویسید: «برای دیدن کامل این مراسم و رزرو، لینک در بیو».</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> لینک در بیو و هایلایت‌هاست</label>
+  </div>
+
+  <div class="step" data-step="12">
+    <h3><b>۱۲</b> روی نقشه‌ها و گوگل دیده شوید</h3>
+    <ul>
+      <li><b>Google Business Profile</b> (رایگان، <code>business.google.com</code>): پروفایل «عکاس» با آدرس سایت، عکس‌ها و ساعت کاری. وقتی کسی در گوگل «عکاس عروسی + شهر» جست‌وجو کند، ممکن است شما را ببیند.</li>
+      <li><b>نشان و بلد</b>: اگر آتلیه دارید، کسب‌وکار را با لینک سایت ثبت کنید.</li>
+      <li><b>Google Search Console</b> (<code>search.google.com/search-console</code>): آدرس سایت را اضافه کنید تا گوگل زودتر پیدایش کند.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> پروفایل گوگل ساخته شد</label>
+  </div>
+
+  <div class="step" data-step="13">
+    <h3><b>۱۳</b> واتساپ بیزینس</h3>
+    <ul>
+      <li>اپ <b>WhatsApp Business</b> را نصب کنید. آدرس سایت را در پروفایل بگذارید.</li>
+      <li>«پیام خوش‌آمد» و «پاسخ سریع» بسازید، مثلاً: «سلام، ممنون از پیامتان. نمونه‌کارها و پکیج‌ها در سایت هست: …»</li>
+      <li>به مشتری‌هایی که قیمت می‌پرسند، لینک گالری همان مراسم را بفرستید.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> واتساپ بیزینس آماده است</label>
+  </div>
+
+  <div class="step" data-step="14">
+    <h3><b>۱۴</b> بعد از هر مراسم</h3>
+    <ul>
+      <li>۳ تا ۵ عکس منتخب را به گالری همان بخش اضافه کنید. سایت همیشه تازه بماند.</li>
+      <li>از مشتری راضی یک جمله نظر بخواهید و با اجازه‌اش در <b>testimonials</b> بگذارید. این بخش با اولین نظر خودکار روی سایت ظاهر می‌شود.</li>
+      <li>از مشتری بخواهید سایت را به دوستانش معرفی کند. معرفی دهان‌به‌دهان در عکاسی مراسم قوی‌ترین تبلیغ است.</li>
+    </ul>
+    <label class="tick"><input type="checkbox"> برای اولین مشتری این کارها را کردم</label>
+  </div>
+
+  <div class="grid2">
+    <div class="mini"><h4>آمار بازدید (اختیاری)</h4><p>Cloudflare Web Analytics یا GoatCounter رایگان‌اند. اگر خواستید، کدش باید یک بار به سایت اضافه شود.</p></div>
+    <div class="mini"><h4>تحویل عکس به مشتری</h4><p>سایت گالری خصوصی ندارد. برای تحویل از گوگل‌درایو یا سرویس‌هایی مثل Pixieset استفاده کنید.</p></div>
+    <div class="mini"><h4>تقویم رزرو و پرداخت</h4><p>در سایت نیست. فرم فقط «درخواست» می‌گیرد؛ قرار و بیعانه را در واتساپ یا تماس نهایی کنید.</p></div>
+  </div>
+</section>
+
+<section id="help">
+  <h2>مشکلات رایج</h2>
+  <table class="stack">
+    <thead><tr><th>مشکل</th><th>راه‌حل</th></tr></thead>
+    <tbody>
+      <tr><td>تغییر روی سایت دیده نمی‌شود</td><td>یک تا دو دقیقه صبر، بعد صفحه را تازه کنید یا ناشناس باز کنید. در Netlify بخش Deploys را ببینید که آخرین مورد «Published» باشد.</td></tr>
+      <tr><td>یک عکس نشان داده نمی‌شود</td><td>فرمت باید JPG یا PNG یا WEBP باشد. اسم فایل را انگلیسی و بدون فاصله بگذارید.</td></tr>
+      <tr><td>سایت روی گوشی کند است</td><td>حجم عکس‌ها را کم کنید (زیر ۵۰۰ کیلوبایت). تعداد عکس‌های حلقه‌ی سه‌بعدی را به ۸ برسانید.</td></tr>
+      <tr><td>دکمه‌ی واتساپ دیده نمی‌شود</td><td>شماره را با کد کشور و فقط عدد بنویسید: <code>98912…</code></td></tr>
+      <tr><td>فرم ایمیل نمی‌فرستد</td><td>کلید form_key را دوباره کپی کنید. پوشه‌ی اسپم را ببینید.</td></tr>
+      <tr><td>Netlify خطا داد</td><td>Build command و Publish directory باید خالی باشند.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">برای هر چیزی که این‌جا نیست، از صفحه اسکرین‌شات بگیرید و همراه توضیح بفرستید.</p>
+</section>
+</main>
+
+<footer>
+  <button class="reset" type="button" id="reset">پاک کردن تیک‌ها</button>
+</footer>
+</div>
+
+<script>
+{
+  const KEY = 'hasti-guide-steps';
+  const steps = [...document.querySelectorAll('.step')];
+  const strip = document.querySelector('.strip');
+  const prog = document.getElementById('prog');
+  const fa = (n) => n.toLocaleString('fa-IR');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  const groups = [[1,2],[3,4],[5,6,7,8],[9],[10],[11,12,13,14]];
+  strip.innerHTML = groups.map((g, i) => `<span data-n="${fa(i + 1)}"></span>`).join('');
+  const render = () => {
+    let done = 0;
+    steps.forEach((s) => { const on = !!saved[s.dataset.step]; s.classList.toggle('is-done', on); s.querySelector('input').checked = on; if (on) done++; });
+    [...strip.children].forEach((el, i) => el.classList.toggle('done', groups[i].every((n) => saved[n])));
+    prog.textContent = `${fa(done)} از ${fa(steps.length)} مرحله انجام شده`;
+  };
+  steps.forEach((s) => s.querySelector('input').addEventListener('change', (e) => {
+    saved[s.dataset.step] = e.target.checked;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+    render();
+  }));
+  document.getElementById('reset').addEventListener('click', () => { saved = {}; try { localStorage.removeItem(KEY); } catch (e) {} render(); });
+  render();
+}
+</script>
+</body>
+</html>
