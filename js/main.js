@@ -192,7 +192,7 @@ if (gl) {
     if (item) el._gl = item;
   });
   document.body.classList.add('gl-on');
-  gsap.ticker.add((time) => gl.render(time, lenis.velocity || 0));
+  gsap.ticker.add((time) => { gl.scroll = lenis.progress || 0; gl.render(time, lenis.velocity || 0); });
 }
 
 /* ------------------------------------------------------------------ */

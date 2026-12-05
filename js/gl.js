@@ -111,6 +111,84 @@ const planeFrag = /* glsl */ `
   }
 `;
 
+// Flowing "golden hour → blue hour" light field (fullscreen quad)
+const skyVert = /* glsl */ `
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+const skyFrag = /* glsl */ `
+  uniform float uTime;
+  uniform vec2 uRes;
+  uniform vec2 uMouse;
+  uniform float uScroll;      // 0 = top of page, 1 = bottom
+  uniform float uIntensity;
+  varying vec2 vUv;
+
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+  }
+  float fbm(vec2 p) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 17.1; a *= 0.5; }
+    return v;
+  }
+  void main() {
+    vec2 uv = vUv;
+    vec2 p = (uv - 0.5) * vec2(uRes.x / uRes.y, 1.0) * 1.6;
+    float t = uTime * 0.035;
+    p += uMouse * 0.12;
+    // domain-warped noise → slow liquid light
+    vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
+    vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + t * 1.4), fbm(p + 3.0 * q + vec2(8.3, 2.8) - t));
+    float f = fbm(p + 2.6 * r);
+
+    // palette drifts with scroll: amber/rose dusk → indigo blue hour → near-night
+    vec3 warm = mix(vec3(0.62, 0.32, 0.12), vec3(0.42, 0.16, 0.20), uScroll);
+    vec3 cool = mix(vec3(0.16, 0.34, 0.62), vec3(0.10, 0.12, 0.38), uScroll);
+    vec3 deep = vec3(0.025, 0.027, 0.032);
+    float side = smoothstep(-0.2, 1.2, uv.x + (r.x - 0.5) * 0.9);
+    vec3 col = mix(warm, cool, side);
+    col = mix(deep, col, smoothstep(0.25, 0.95, f) * 0.95);
+    col += 0.06 * vec3(1.0, 0.85, 0.7) * pow(max(r.y, 0.0), 3.0);
+
+    // fade to deep black towards the bottom & edges so text stays readable
+    col *= smoothstep(1.15, 0.25, length((uv - vec2(0.5, 0.55)) * vec2(1.0, 1.25)));
+    col = mix(deep, col, uIntensity);
+    // fine grain
+    col += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.03;
+    gl_FragColor = vec4(col, 1.0);
+  }
+`;
+
+// Floating light dust around the ring
+const dustVert = /* glsl */ `
+  uniform float uTime;
+  uniform float uPixel;
+  attribute float aSeed;
+  varying float vAlpha;
+  void main() {
+    vec3 p = position;
+    p.y += sin(uTime * 0.3 + aSeed * 6.28) * 0.35;
+    p.x += cos(uTime * 0.2 + aSeed * 12.0) * 0.25;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = uPixel * (1.5 + aSeed * 3.5) * (8.0 / -mv.z);
+    vAlpha = (0.35 + 0.65 * abs(sin(uTime * (0.6 + aSeed) + aSeed * 40.0))) * smoothstep(40.0, 4.0, -mv.z);
+  }
+`;
+const dustFrag = /* glsl */ `
+  uniform float uAlpha;
+  varying float vAlpha;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float a = smoothstep(0.5, 0.0, d);
+    gl_FragColor = vec4(vec3(1.0, 0.9, 0.76), a * a * vAlpha * uAlpha);
+  }
+`;
+
 /* ------------------------------------------------------------------ */
 
 export class GL {
@@ -131,6 +209,36 @@ export class GL {
     this.heroCam = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
     this.ring = new THREE.Group();
     this.heroScene.add(this.ring);
+
+    // background light field
+    this.scroll = 0;
+    this.skyScene = new THREE.Scene();
+    this.skyCam = new THREE.Camera();
+    this.skyMat = new THREE.ShaderMaterial({
+      vertexShader: skyVert, fragmentShader: skyFrag, depthTest: false, depthWrite: false,
+      uniforms: { uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uMouse: { value: new THREE.Vector2() }, uScroll: { value: 0 }, uIntensity: { value: 0 } },
+    });
+    this.skyScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.skyMat));
+
+    // light dust in the hero
+    const n = 700;
+    const pos = new Float32Array(n * 3);
+    const seed = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 2 + Math.random() * 12;
+      pos.set([Math.cos(a) * r, (Math.random() - 0.5) * 10, Math.sin(a) * r], i * 3);
+      seed[i] = Math.random();
+    }
+    const dg = new THREE.BufferGeometry();
+    dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    dg.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    this.dustMat = new THREE.ShaderMaterial({
+      vertexShader: dustVert, fragmentShader: dustFrag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uPixel: { value: 1 }, uAlpha: { value: 0 } },
+    });
+    this.dust = new THREE.Points(dg, this.dustMat);
+    this.heroScene.add(this.dust);
 
     // DOM scene (1 unit = 1 CSS pixel)
     this.domScene = new THREE.Scene();
@@ -216,12 +324,15 @@ export class GL {
     });
     const mesh = new THREE.Mesh(this.planeGeo, mat);
     this.domScene.add(mesh);
-    const item = { el, mesh, mat, hover: 0, hoverTarget: 0 };
+    const item = { el, mesh, mat, hover: 0, hoverTarget: 0, rx: 0, ry: 0, rxT: 0, ryT: 0 };
     el.addEventListener('pointerenter', () => { item.hoverTarget = 1; });
-    el.addEventListener('pointerleave', () => { item.hoverTarget = 0; });
+    el.addEventListener('pointerleave', () => { item.hoverTarget = 0; item.rxT = 0; item.ryT = 0; });
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
-      mat.uniforms.uMouse.value.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+      const mx = (e.clientX - r.left) / r.width, my = (e.clientY - r.top) / r.height;
+      mat.uniforms.uMouse.value.set(mx, 1 - my);
+      item.ryT = (mx - 0.5) * 0.32;      // 3D tilt towards the cursor
+      item.rxT = (my - 0.5) * 0.26;
     });
     this.items.push(item);
     return item;
@@ -233,6 +344,8 @@ export class GL {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.w < 800 ? 1.5 : 2));
     this.renderer.setSize(this.w, this.h, false);
     this.heroCam.aspect = this.w / this.h;
+    if (this.skyMat) this.skyMat.uniforms.uRes.value.set(this.w, this.h);
+    if (this.dustMat) this.dustMat.uniforms.uPixel.value = this.renderer.getPixelRatio();
     this.heroCam.updateProjectionMatrix();
     const dist = 1000;
     this.domCam.position.z = dist;
@@ -250,6 +363,14 @@ export class GL {
     const speed = Math.min(Math.abs(velocity) / 60, 1);
 
     this.renderer.clear();
+
+    /* background light field: strong in the hero, a faint glow afterwards */
+    const su = this.skyMat.uniforms;
+    su.uTime.value = t;
+    su.uMouse.value.set(m.sx, m.sy);
+    su.uScroll.value += (this.scroll - su.uScroll.value) * 0.05;
+    su.uIntensity.value = this.heroIntro * (1 - Math.min(1, this.heroProgress * 1.15) * 0.72);
+    this.renderer.render(this.skyScene, this.skyCam);
 
     /* hero ring */
     const p = this.heroProgress;
@@ -272,6 +393,9 @@ export class GL {
         mat.uniforms.uTime.value = t;
         mat.uniforms.uSpeed.value = speed;
       });
+      this.dust.rotation.y = this.ring.rotation.y * 0.35;
+      this.dustMat.uniforms.uTime.value = t;
+      this.dustMat.uniforms.uAlpha.value = alpha;
       this.renderer.render(this.heroScene, this.heroCam);
     }
 
@@ -283,6 +407,9 @@ export class GL {
       it.mesh.visible = visible;
       if (!visible) continue;
       it.hover += (it.hoverTarget - it.hover) * 0.08;
+      it.rx += (it.rxT - it.rx) * 0.08;
+      it.ry += (it.ryT - it.ry) * 0.08;
+      it.mesh.rotation.set(it.rx, it.ry, 0);
       it.mesh.scale.set(r.width, r.height, 1);
       it.mesh.position.set(r.left + r.width / 2 - this.w / 2, -(r.top + r.height / 2) + vh / 2, 0);
       const u = it.mat.uniforms;
